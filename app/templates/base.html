@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dermaclinic Adonai Badián{% endblock %}</title>
+  <meta name="description" content="Dermatología clínica, medicina estética y venereología con el Dr. Adonai Badián. Reserve su cita en línea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="{{ url_for('main.index') }}" class="brand">
+        <span class="brand__mark">AB</span>
+        Dermaclinic Adonai Badián
+      </a>
+      <div class="nav__links">
+        <a href="{{ url_for('main.index') }}#especialidades">Especialidades</a>
+        <a href="{{ url_for('main.index') }}#sobre-el-doctor">Sobre el doctor</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('citas.lista') }}">Mis citas</a>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn--ghost btn--sm">Cerrar sesión</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Ingresar</a>
+          <a href="{{ url_for('auth.registro') }}" class="btn btn--primary btn--sm">Reservar cita</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+      <div class="alert-stack">
+        {% for categoria, mensaje in mensajes %}
+          <div class="alert alert--{{ categoria if categoria in ['success','danger','warning','info'] else 'info' }}">
+            {{ mensaje }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h4 style="margin-bottom:10px;">Dermaclinic Adonai Badián</h4>
+          <p style="max-width:32ch;">Consulta ambulatoria de dermatología clínica, medicina estética y venereología. Atención confidencial y basada en evidencia.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:10px;">Enlaces</h4>
+          <p><a href="{{ url_for('main.index') }}#especialidades">Especialidades</a></p>
+          <p><a href="{{ url_for('main.index') }}#sobre-el-doctor">Sobre el doctor</a></p>
+          <p><a href="{{ url_for('auth.registro') }}">Reservar cita</a></p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:10px;">Contacto</h4>
+          <p>Cusco, Perú</p>
+          <p>Lun–Sáb · 09:00–12:00 / 15:00–18:00</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Dermaclinic Adonai Badián.</span>
+        <span>Sus datos de salud están protegidos conforme a la Ley N.º 29733.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

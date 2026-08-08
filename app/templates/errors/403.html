@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="error-shell">
+  <div>
+    <span class="code">ERROR 403</span>
+    <h1 style="font-size:2.2rem;">Acceso no autorizado</h1>
+    <p style="max-width:40ch; margin:0 auto 24px;">No tiene permisos para acceder a este recurso.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn--primary">Volver al inicio</a>
+  </div>
+</div>
+{% endblock %}

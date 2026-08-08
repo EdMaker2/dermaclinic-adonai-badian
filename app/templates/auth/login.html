@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-shell__media">
+    <img src="{{ url_for('static', filename='img/auth-lateral.jpg') }}" alt="">
+    <div class="auth-shell__media-caption">
+      <h3 style="color:#fff;">Bienvenido de nuevo</h3>
+      <p>Ingrese para gestionar sus citas con el Dr. Adonai Badián.</p>
+    </div>
+  </div>
+
+  <div class="auth-shell__form">
+    <div class="form-card">
+      <span class="eyebrow">Acceso a pacientes</span>
+      <h1 style="font-size:1.8rem;">Iniciar sesión</h1>
+      <p style="margin-bottom:28px;">¿Aún no tiene cuenta? <a href="{{ url_for('auth.registro') }}">Regístrese aquí</a>.</p>
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="field">
+          {{ form.email.label }}
+          {{ form.email(placeholder="usted@correo.com") }}
+          {% for e in form.email.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+        </div>
+
+        <div class="field">
+          {{ form.password.label }}
+          {{ form.password(placeholder="••••••••") }}
+          {% for e in form.password.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+        </div>
+
+        <div class="field field--checkbox">
+          {{ form.recordarme() }}
+          {{ form.recordarme.label }}
+        </div>
+
+        {{ form.submit(class="btn btn--primary btn--block") }}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

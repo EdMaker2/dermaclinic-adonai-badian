@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="error-shell">
+  <div>
+    <span class="code">ERROR 500</span>
+    <h1 style="font-size:2.2rem;">Algo salió mal de nuestro lado</h1>
+    <p style="max-width:40ch; margin:0 auto 24px;">El equipo técnico ya fue notificado. Intente nuevamente en unos minutos.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn--primary">Volver al inicio</a>
+  </div>
+</div>
+{% endblock %}

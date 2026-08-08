@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="padding-top:48px;">
+  <div class="dash-header">
+    <div>
+      <span class="eyebrow">Mi panel</span>
+      <h1 style="font-size:2rem;">Hola, {{ current_user.nombre_completo.split(" ")[0] }}</h1>
+    </div>
+    <a href="{{ url_for('citas.nueva') }}" class="btn btn--primary">+ Nueva cita</a>
+  </div>
+
+  <h3 style="margin-bottom:16px;">Próximas citas</h3>
+  {% if proximas %}
+    <div class="cita-list" style="margin-bottom:48px;">
+      {% for c in proximas %}
+        <div class="cita-card">
+          <div class="cita-card__when">
+            <span class="date">{{ c.fecha.strftime('%d %b %Y') }}</span>
+            <span class="time">{{ c.hora }}</span>
+          </div>
+          <div class="cita-card__info">
+            <h4>{{ c.tipo_legible }}</h4>
+            <span class="badge badge--{{ c.estado }}">{{ c.estado_legible }}</span>
+          </div>
+          <div class="cita-card__actions">
+            {% if c.es_editable %}
+              <a href="{{ url_for('citas.editar', cita_id=c.id) }}" class="btn btn--ghost btn--sm">Reprogramar</a>
+              <form method="POST" action="{{ url_for('citas.cancelar', cita_id=c.id) }}"
+                    onsubmit="return confirm('¿Cancelar esta cita?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn--danger btn--sm">Cancelar</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state" style="margin-bottom:48px;">
+      <p>No tiene citas próximas.</p>
+      <a href="{{ url_for('citas.nueva') }}" class="btn btn--primary btn--sm">Reservar ahora</a>
+    </div>
+  {% endif %}
+
+  <h3 style="margin-bottom:16px;">Historial</h3>
+  {% if historial %}
+    <div class="cita-list">
+      {% for c in historial %}
+        <div class="cita-card">
+          <div class="cita-card__when">
+            <span class="date">{{ c.fecha.strftime('%d %b %Y') }}</span>
+            <span class="time">{{ c.hora }}</span>
+          </div>
+          <div class="cita-card__info">
+            <h4>{{ c.tipo_legible }}</h4>
+            <span class="badge badge--{{ c.estado }}">{{ c.estado_legible }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Sin historial todavía.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

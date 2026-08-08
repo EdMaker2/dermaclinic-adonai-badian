@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:640px; padding-top:48px; padding-bottom:80px;">
+  <span class="eyebrow">{{ "Nueva reserva" if modo == "crear" else "Reprogramación" }}</span>
+  <h1 style="font-size:1.9rem;">{{ "Reservar una cita" if modo == "crear" else "Editar cita" }}</h1>
+  <p style="margin-bottom:32px;">Seleccione el tipo de consulta, fecha y hora disponible.</p>
+
+  <form method="POST" class="form-card" style="max-width:none;" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="field">
+      {{ form.tipo_consulta.label }}
+      {{ form.tipo_consulta() }}
+    </div>
+
+    <div class="field">
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" name="fecha" value="{{ form.fecha.data or '' }}">
+      {% for e in form.fecha.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.hora.label }}
+      {{ form.hora() }}
+    </div>
+
+    <div class="field">
+      {{ form.motivo.label }}
+      {{ form.motivo(placeholder="Opcional. Esta información es confidencial y solo la ve el doctor.") }}
+      {% for e in form.motivo.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:8px;">
+      {{ form.submit(class="btn btn--primary") }}
+      <a href="{{ url_for('citas.lista') }}" class="btn btn--ghost">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

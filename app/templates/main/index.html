@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <span class="eyebrow">Dermatología · Medicina estética · Venereología</span>
+      <h1>Cuidado de piel con precisión clínica, en manos de confianza.</h1>
+      <p class="hero__lede">
+        El Dra. Adonai Badián combina dermatología basada en evidencia, tratamientos
+        estéticos y atención venereológica confidencial, en un consultorio pensado
+        para que cada paciente se sienta escuchado.
+      </p>
+      <div class="hero__ctas">
+        <a href="{{ url_for('auth.registro') }}" class="btn btn--primary">Reservar una cita</a>
+        <a href="#especialidades" class="btn btn--ghost">Ver especialidades</a>
+      </div>
+      <div class="hero__trust">
+        <div class="hero__trust-item"><strong>+12 años</strong>ejerciendo dermatología clínica</div>
+        <div class="hero__trust-item"><strong>3</strong>especialidades bajo un mismo consultorio</div>
+        <div class="hero__trust-item"><strong>100%</strong>historia clínica confidencial</div>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <img src="{{ url_for('static', filename='img/hero-consulta.jpg') }}"
+           alt="Consulta dermatológica en curso">
+      <div class="hero__float-card">
+        <span class="eyebrow"><span class="dot-live"></span> Próxima disponibilidad</span>
+        <div class="hero__float-slot">
+          <span class="time">15:00</span>
+          <span class="day">Hoy · Consultorio 1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="especialidades">
+  <div class="container">
+    <div class="section__head center">
+      <span class="eyebrow">Especialidades</span>
+      <h2>Tres áreas, un mismo estándar de cuidado</h2>
+      <p>Cada consulta se agenda según el tipo de atención que necesita, con el tiempo y la privacidad que corresponde.</p>
+    </div>
+    <div class="specialties">
+      <article class="specialty-card">
+        <img class="specialty-card__img" src="{{ url_for('static', filename='img/especialidad-dermatologia.jpg') }}" alt="Dermatología clínica">
+        <div class="specialty-card__body">
+          <h3>Dermatología clínica</h3>
+          <p>Diagnóstico y tratamiento de acné, dermatitis, psoriasis, lunares y otras condiciones de la piel.</p>
+        </div>
+      </article>
+      <article class="specialty-card">
+        <img class="specialty-card__img" src="{{ url_for('static', filename='img/especialidad-estetica.jpg') }}" alt="Medicina estética">
+        <div class="specialty-card__body">
+          <h3>Medicina estética</h3>
+          <p>Rejuvenecimiento facial, tratamiento de cicatrices y procedimientos estéticos no invasivos.</p>
+        </div>
+      </article>
+      <article class="specialty-card">
+        <img class="specialty-card__img" src="{{ url_for('static', filename='img/especialidad-venereologia.jpg') }}" alt="Venereología">
+        <div class="specialty-card__body">
+          <h3>Venereología</h3>
+          <p>Atención discreta de infecciones de transmisión sexual, con historia clínica estrictamente confidencial.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="sobre-el-doctor">
+  <div class="container about">
+    <img class="about__img" src="{{ url_for('static', filename='img/doctor-retrato.jpg') }}" alt="Dra. Adonai Badián">
+    <div>
+      <span class="eyebrow">Sobre el especialista</span>
+      <h2>Dra. Adonai Badián</h2>
+      <blockquote class="about__quote">
+        "Cada consulta empieza escuchando, no recetando. La piel cuenta una historia
+        y mi trabajo es entenderla antes de tratarla."
+      </blockquote>
+      <ul class="credentials">
+        <li>Médico dermatólogo colegiado, con subespecialidad en medicina estética.</li>
+        <li>Formación complementaria en venereología y salud sexual.</li>
+        <li>Atención ambulatoria con enfoque en confidencialidad del paciente.</li>
+        <li>Consultas presenciales con agenda 100% en línea.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head center">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2>Privacidad y precisión, en cada cita</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+          Datos protegidos
+        </h3>
+        <p>Su historia clínica, especialmente en consultas de venereología, se gestiona bajo estrictos controles de acceso.</p>
+      </div>
+      <div class="trust-item">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Agenda flexible
+        </h3>
+        <p>Reserve, reprograme o cancele su cita en línea, sin llamadas ni esperas.</p>
+      </div>
+      <div class="trust-item">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          Enfoque en evidencia
+        </h3>
+        <p>Diagnóstico y tratamiento basados en criterios clínicos actualizados, sin promesas exageradas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head center">
+      <span class="eyebrow">Testimonios</span>
+      <h2>Lo que dicen nuestros pacientes</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"Agendar mi cita tomó dos minutos y el doctor fue muy claro con el tratamiento."</p>
+        — Paciente de dermatología clínica
+      </div>
+      <div class="testimonial">
+        <p>"Me sentí escuchada y respetada durante toda la consulta. Muy profesional."</p>
+        — Paciente de medicina estética
+      </div>
+      <div class="testimonial">
+        <p>"La confidencialidad fue justo lo que necesitaba para animarme a consultar."</p>
+        — Paciente de venereología
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Su piel merece una consulta con criterio clínico real.</h2>
+      <p>Cree su cuenta y reserve su primera cita en menos de tres minutos.</p>
+      <a href="{{ url_for('auth.registro') }}" class="btn btn--outline-light">Crear cuenta y reservar</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
